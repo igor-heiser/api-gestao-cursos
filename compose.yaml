@@ -1,0 +1,10 @@
+services:
+  mysql:
+    image: 'mysql:latest'
+    environment:
+      - 'MYSQL_DATABASE=db_gestao_cursos'
+      - 'MYSQL_PASSWORD=123@Mudar'
+      - 'MYSQL_ROOT_PASSWORD=123@Mudar'
+      - 'MYSQL_USER=patoroco'
+    ports:
+      - '3308:3306'
