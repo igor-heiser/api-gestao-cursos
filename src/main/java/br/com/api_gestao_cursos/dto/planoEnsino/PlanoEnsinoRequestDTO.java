@@ -13,7 +13,7 @@ import jakarta.validation.constraints.Size;
 @Schema(description = "Dados necessários para cadastrar um novo plano de ensino no sistema")
 public record PlanoEnsinoRequestDTO(
 
-        @NotBlank
+        @NotBlank(message = "A descrição é obrigatória")
         @Size(
                 max = 255,
                 message = "A descrição deve possuir até 255 caracteres"
@@ -24,7 +24,7 @@ public record PlanoEnsinoRequestDTO(
         )
         String descricao,
 
-        @NotBlank
+        @NotBlank(message = "Os objetivos são obrigatórios")
         @Size(max = 500)
         @Schema(
                 description = "Objetivos do plano de ensino",

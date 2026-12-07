@@ -6,6 +6,9 @@ import br.com.api_gestao_cursos.entity.Professor;
 
 import java.util.List;
 
+/**
+ * Mapper responsável por fazer o mapeamento e conversão de entidades.
+ */
 public class ProfessorMapper {
 
     public static Professor toEntity(ProfessorRequestDTO requestDTO) {

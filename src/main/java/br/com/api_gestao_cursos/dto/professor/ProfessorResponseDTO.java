@@ -11,8 +11,23 @@ import io.swagger.v3.oas.annotations.media.Schema;
  */
 @Schema(description = "Dados de um professor cadastrado retornados pela API")
 public record ProfessorResponseDTO(
+
+        @Schema(
+                description = "Identificador único do professor",
+                example = "1"
+        )
         Long id,
+
+        @Schema(
+                description = "Nome do professor",
+                example = "João Silva da Costa"
+        )
         String nome,
+
+        @Schema(
+                description = "Especialidade do professor",
+                example = "Especilista em ensino"
+        )
         String especialidade
 ) {
 }

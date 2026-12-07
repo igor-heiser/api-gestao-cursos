@@ -15,7 +15,7 @@ import jakarta.validation.constraints.Size;
 @Schema(description = "Dados necessários para cadastrar um novo professor")
 public record ProfessorRequestDTO(
 
-        @NotBlank
+        @NotBlank(message = "O nome é obrigatório")
         @Size(
                 max = 100,
                 message = "O nome do professor deve possuir até 100 caracteres"
@@ -26,7 +26,7 @@ public record ProfessorRequestDTO(
         )
         String nome,
 
-        @NotBlank
+        @NotBlank(message = "A especialidade é obrigatória")
         @Size(
                 max = 100,
                 message = "A especilidade do professor deve possuir até 100 caracteres"
