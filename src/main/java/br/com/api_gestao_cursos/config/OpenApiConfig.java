@@ -15,7 +15,7 @@ public class OpenApiConfig {
     /**
      * Configura as informações gerais da API
      *
-     * @return configuração da documentação da OpenAPI
+     * @return retorna a configuração da documentação da OpenAPI
      */
     @Bean
     public OpenAPI openAPI() {

@@ -11,12 +11,21 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+/**
+ * Responsável por aplicar as regras de negócio e operações relacionadas a entidade aluno.
+ */
 @Service
 public class AlunoService {
 
     @Autowired
     private AlunoRespository alunoRespository;
 
+    /**
+     * Cadastra um novo aluno
+     *
+     * @param requestDTO dados recebidos do aluno
+     * @return retorna o aluno cadastrado
+     */
     public AlunoResponseDTO cadastrar(AlunoRequestDTO requestDTO) {
         Aluno aluno = AlunoMapper.toEntity(requestDTO);
 
@@ -25,11 +34,23 @@ public class AlunoService {
         return AlunoMapper.toResponse(aluno);
     }
 
+    /**
+     * Lista os alunos cadastrados com base na paginação.
+     *
+     * @param pageable paginação da listagem dos alunos
+     * @return retorna os alunos cadastrados com base na paginação
+     */
     public Page<AlunoResponseDTO> listarTodos(Pageable pageable) {
         return alunoRespository.findAll(pageable)
                 .map(AlunoMapper::toResponse);
     }
 
+    /**
+     * Busca um aluno cadastrado por meio do seu identificador único.
+     *
+     * @param alunoId identificador único do aluno a ser buscado
+     * @return retorna o aluno com o identificador único informado
+     */
     public AlunoResponseDTO buscarPorId(Long alunoId) {
         Aluno aluno = alunoRespository.findById(alunoId)
                 .orElseThrow(() -> new RecursoNaoEncontradaException("Aluno não encontrado com o ID: " + alunoId));

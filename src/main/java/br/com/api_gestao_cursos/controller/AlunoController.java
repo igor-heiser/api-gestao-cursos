@@ -6,6 +6,8 @@ import br.com.api_gestao_cursos.dto.professor.ProfessorRequestDTO;
 import br.com.api_gestao_cursos.dto.professor.ProfessorResponseDTO;
 import br.com.api_gestao_cursos.service.AlunoService;
 import br.com.api_gestao_cursos.service.ProfessorService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -18,6 +20,9 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
 
+/**
+ * Responsável pelos endpoints de gerenciamento de alunos.
+ */
 @RestController
 @RequestMapping("/api/v1/alunos")
 public class AlunoController {
@@ -25,6 +30,13 @@ public class AlunoController {
     @Autowired
     private AlunoService alunoService;
 
+    @Operation(
+            summary = "Cadastra um aluno",
+            description = "Realiza o cadastro de um novo professor"
+    )
+    @ApiResponses({
+
+    })
     @PostMapping
     public ResponseEntity<AlunoResponseDTO> cadastrar(
             @Valid
