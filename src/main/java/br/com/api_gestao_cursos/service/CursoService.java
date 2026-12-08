@@ -44,11 +44,11 @@ public class CursoService {
     public CursoResponseDTO cadastrar(CursoRequestDTO requestDTO) {
         Professor professor = professorRepository
                 .findById(requestDTO.professorId())
-                .orElseThrow();
+                .orElseThrow(() -> new RecursoNaoEncontradaException("Professor não encontrado com o ID: " + requestDTO.professorId()));
 
         PlanoEnsino planoEnsino = planoEnsinoRepository
                 .findById(requestDTO.planoEnsinoId())
-                .orElseThrow();
+                .orElseThrow(() -> new RecursoNaoEncontradaException("Plano de ensino não encontrado com o ID: " + requestDTO.planoEnsinoId()));
 
         Curso curso = CursoMapper.toEntity(requestDTO, professor, planoEnsino);
 
@@ -91,11 +91,11 @@ public class CursoService {
     public CursoResponseDTO atualizar(Long cursoId, CursoRequestDTO requestDTO) {
         Professor professor = professorRepository
                 .findById(requestDTO.professorId())
-                .orElseThrow();
+                .orElseThrow(() -> new RecursoNaoEncontradaException("Professor não encontrado com o ID: " + requestDTO.professorId()));
 
         PlanoEnsino planoEnsino = planoEnsinoRepository
                 .findById(requestDTO.planoEnsinoId())
-                .orElseThrow();
+                .orElseThrow(() -> new RecursoNaoEncontradaException("Plano de ensino não encontrado com o ID: " + requestDTO.planoEnsinoId()));
 
         Curso curso = cursoRepository.findById(cursoId).orElseThrow();
 
@@ -128,8 +128,13 @@ public class CursoService {
      * @return
      */
     public CursoResponseDTO adicionarAluno(Long cursoId, Long alunoId) {
-        Curso curso = cursoRepository.findById(cursoId).orElseThrow();
-        Aluno aluno = alunoRespository.findById(alunoId).orElseThrow();
+        Curso curso = cursoRepository
+                .findById(cursoId)
+                .orElseThrow(() -> new RecursoNaoEncontradaException("Curso não encontrado com o ID: " + cursoId));
+
+        Aluno aluno = alunoRespository
+                .findById(alunoId)
+                .orElseThrow(() -> new RecursoNaoEncontradaException("Aluno não encontrado com o ID: " + alunoId));
 
         curso.getAlunos().add(aluno);
 
@@ -146,8 +151,13 @@ public class CursoService {
      * @return retorna o curso com o aluno removido
      */
     public CursoResponseDTO removerAluno(Long cursoId, Long alunoId) {
-        Curso curso = cursoRepository.findById(cursoId).orElseThrow();
-        Aluno aluno = alunoRespository.findById(alunoId).orElseThrow();
+        Curso curso = cursoRepository
+                .findById(cursoId)
+                .orElseThrow(() -> new RecursoNaoEncontradaException("Curso não encontrado com o ID: " + cursoId));
+
+        Aluno aluno = alunoRespository
+                .findById(alunoId)
+                .orElseThrow(() -> new RecursoNaoEncontradaException("Aluno não encontrado com o ID: " + alunoId));
 
         curso.getAlunos().remove(aluno);
 
