@@ -9,4 +9,7 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface AlunoRespository  extends JpaRepository<Aluno, Long> {
+
+    boolean existsByEmail(String email);
+
 }

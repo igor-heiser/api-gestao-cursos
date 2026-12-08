@@ -27,6 +27,10 @@ public class AlunoService {
      * @return retorna o aluno cadastrado
      */
     public AlunoResponseDTO cadastrar(AlunoRequestDTO requestDTO) {
+        if(alunoRespository.existsByEmail(requestDTO.email())) {
+            throw new RuntimeException("Aluno já cadastrado com o email: " + requestDTO.email());
+        }
+
         Aluno aluno = AlunoMapper.toEntity(requestDTO);
 
         alunoRespository.save(aluno);
